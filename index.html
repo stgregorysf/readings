@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Readings Liturgy Link</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 720px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+            color: #1f2937;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        input[type="date"],
+        select {
+            font-size: 1rem;
+            padding: 0.5rem 0.65rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .result {
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+            margin-bottom: 1.25rem;
+        }
+
+        .sundays {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .sundays button {
+            padding: 0.45rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .sundays button:hover {
+            background: #f1f5f9;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <input id="dateInput" type="date" aria-label="Target date" />
+        <select id="sundayCount" aria-label="Number of Sundays to look ahead">
+            <option value="1">1 Sunday</option>
+            <option value="2">2 Sundays</option>
+            <option value="3" selected>3 Sundays</option>
+            <option value="4">4 Sundays</option>
+            <option value="6">6 Sundays</option>
+            <option value="8">8 Sundays</option>
+            <option value="10">10 Sundays</option>
+        </select>
+    </div>
+
+    <div class="result">
+        <div id="selectedDateLabel"></div>
+        <div id="linkContainer" style="margin-top: 0.5rem;"></div>
+    </div>
+
+    <div class="muted" style="margin-bottom: 0.5rem;">Upcoming Sundays</div>
+    <div id="sundaysRow" class="sundays"></div>
+
+    <script>
+        const dateInput = document.getElementById("dateInput");
+        const sundayCount = document.getElementById("sundayCount");
+        const selectedDateLabel = document.getElementById("selectedDateLabel");
+        const linkContainer = document.getElementById("linkContainer");
+        const sundaysRow = document.getElementById("sundaysRow");
+
+        function formatYMD(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, "0");
+            const d = String(date.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatCompactYMD(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, "0");
+            const d = String(date.getDate()).padStart(2, "0");
+            return `${y}${m}${d}`;
+        }
+
+        function parseLocalYMD(y, m, d) {
+            const dt = new Date(Number(y), Number(m) - 1, Number(d));
+            if (
+                dt.getFullYear() !== Number(y) ||
+                dt.getMonth() !== Number(m) - 1 ||
+                dt.getDate() !== Number(d)
+            ) {
+                return null;
+            }
+            return dt;
+        }
+
+        function parseHashDate() {
+            const raw = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
+            if (!raw) return null;
+
+            let match = raw.match(/^(\d{4})(\d{2})(\d{2})$/);
+            if (match) return parseLocalYMD(match[1], match[2], match[3]);
+
+            match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (match) return parseLocalYMD(match[1], match[2], match[3]);
+
+            const parsed = new Date(raw);
+            if (!Number.isNaN(parsed.getTime())) {
+                return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+            }
+            return null;
+        }
+
+        function getCurrentOrNextSundayLocal() {
+            const now = new Date();
+            const localToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const daysUntilSunday = (7 - localToday.getDay()) % 7;
+            localToday.setDate(localToday.getDate() + daysUntilSunday);
+            return localToday;
+        }
+
+        function renderUpcomingSundays(baseDate, count) {
+            sundaysRow.innerHTML = "";
+            const cursor = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+            const daysUntilSunday = (7 - cursor.getDay()) % 7;
+            cursor.setDate(cursor.getDate() + (daysUntilSunday === 0 ? 7 : daysUntilSunday));
+
+            for (let i = 0; i < count; i++) {
+                const sunday = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = sunday.toLocaleDateString(undefined, {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
+                });
+                btn.addEventListener("click", () => {
+                    setDate(sunday, true);
+                });
+                sundaysRow.appendChild(btn);
+                cursor.setDate(cursor.getDate() + 7);
+            }
+        }
+        let readingsCache = null;
+        let readingsLoadError = false;
+
+        async function loadReadingsJson() {
+            if (readingsCache || readingsLoadError) return readingsCache;
+            try {
+                const res = await fetch("./readings.json", { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                readingsCache = await res.json();
+                return readingsCache;
+            } catch (err) {
+                readingsLoadError = true;
+                return null;
+            }
+        }
+
+        async function updateReadingsLink(date) {
+            const iso = formatYMD(date);
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const indexUrl = `https://dailyreadings.am/v3/index.php?year=${year}&month=${month}&day=${day}&lang=1`;
+
+            selectedDateLabel.textContent = `Date: ${date.toLocaleDateString(undefined, {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            })}`;
+
+            const data = await loadReadingsJson();
+            const entry = data?.[iso];
+
+            if (entry?.url) {
+                linkContainer.innerHTML = `<a href="${entry.url}" target="_blank" rel="noopener">Open Daily Readings (Liturgy)</a>`;
+                return;
+            }
+
+            if (!data) {
+                linkContainer.innerHTML = `<span class="muted">Could not load readings.json. </span><a href="${indexUrl}" target="_blank" rel="noopener">Open index.php</a>`;
+                return;
+            }
+
+            linkContainer.innerHTML = `<span class="muted">Not in prefetched window (readings.json). </span><a href="${indexUrl}" target="_blank" rel="noopener">Open index.php</a>`;
+        }
+
+
+        function setDate(date, updateHash) {
+            dateInput.value = formatYMD(date);
+            if (updateHash) {
+                history.replaceState(null, "", `#${formatCompactYMD(date)}`);
+            }
+            renderUpcomingSundays(date, Number(sundayCount.value));
+            updateReadingsLink(date);
+        }
+
+        dateInput.addEventListener("change", () => {
+            if (!dateInput.value) return;
+            const [y, m, d] = dateInput.value.split("-");
+            const dt = parseLocalYMD(y, m, d);
+            if (dt) setDate(dt, true);
+        });
+
+        sundayCount.addEventListener("change", () => {
+            if (!dateInput.value) return;
+            const [y, m, d] = dateInput.value.split("-");
+            const dt = parseLocalYMD(y, m, d);
+            if (dt) renderUpcomingSundays(dt, Number(sundayCount.value));
+        });
+
+        window.addEventListener("hashchange", () => {
+            const parsed = parseHashDate();
+            if (parsed) setDate(parsed, false);
+        });
+
+        const initialDate = parseHashDate() || getCurrentOrNextSundayLocal();
+        setDate(initialDate, !parseHashDate());
+    </script>
+</body>
+
+</html>

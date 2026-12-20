@@ -1,0 +1,96 @@
+name: Prefetch Sunday Readings
+
+on:
+  schedule:
+    - cron: "0 6 * * 1,4" # Mon & Thu at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prefetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Sunday window
+        run: |
+          python - <<'EOF'
+          import datetime, json, logging, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+
+          logging.basicConfig(
+              level=logging.INFO,
+              format="%(asctime)s %(levelname)s %(message)s",
+          )
+
+          today = datetime.date.today()
+          # Days since Sunday (Mon=1 .. Sun=0 -> (weekday + 1) % 7)
+          offset_to_sunday = (today.weekday() + 1) % 7
+          anchor_sunday = today - datetime.timedelta(days=offset_to_sunday)
+
+          sundays = [
+              anchor_sunday + datetime.timedelta(weeks=w)
+              for w in range(-3, 4) # 3 behind, anchor, 3 ahead
+          ]
+
+          out = {}
+          missed = []
+
+          for d in sundays:
+              qs = urllib.parse.urlencode({"year": d.year, "month": d.month, "day": d.day, "lang": 1})
+              url = f"https://dailyreadings.am/v3/index.php?{qs}"
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as resp:
+                      root = ET.fromstring(resp.read())
+                  hdid = None
+                  for item in root.findall("cp_item"):
+                      if item.get("id") == "3558":
+                          hdid = item.get("hdid")
+                          break
+                  if hdid:
+                      out[d.isoformat()] = {
+                          "hdid": hdid,
+                          "url": f"https://dailyreadings.am/v3/getHourlyText.php?hdate={hdid}&hour=3558",
+                      }
+                      logging.info("Fetched %s -> hdid=%s", d.isoformat(), hdid)
+                  else:
+                      logging.warning("No Liturgy (id=3558) found for %s", d.isoformat())
+                      missed.append(d.strftime("%Y%m%d"))
+              except Exception:
+                  logging.exception("Failed fetching readings for %s", d.isoformat())
+                  missed.append(d.strftime("%Y%m%d"))
+
+          with open("readings.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, indent=2, sort_keys=True)
+
+          start_str = sundays[0].strftime("%Y%m%d")
+          end_str = sundays[-1].strftime("%Y%m%d")
+          title = f"[github bot readings.json] {start_str} - {end_str}"
+          if missed:
+              title += f", missed {len(missed)} date(s)"
+
+          lines = [title]
+          if missed:
+              lines.append("")
+              lines.append("Missed dates:")
+              lines.extend(missed)
+
+          with open("commit_msg.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Commit updated readings.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.io"
+          git add readings.json
+          if ! git diff --staged --quiet; then
+            git commit -F commit_msg.txt
+            git push
+          fi
+          rm -f commit_msg.txt
