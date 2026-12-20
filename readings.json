@@ -1,1 +1,30 @@
-{}
+{
+  "2026-11-29": {
+    "hdid": "1515349",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515349&hour=3558"
+  },
+  "2026-12-06": {
+    "hdid": "1515357",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515357&hour=3558"
+  },
+  "2026-12-13": {
+    "hdid": "1515364",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515364&hour=3558"
+  },
+  "2026-12-20": {
+    "hdid": "1515371",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515371&hour=3558"
+  },
+  "2026-12-27": {
+    "hdid": "1515473",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515473&hour=3558"
+  },
+  "2027-01-03": {
+    "hdid": "7600403",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600403&hour=3558"
+  },
+  "2027-01-10": {
+    "hdid": "7600409",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600409&hour=3558"
+  }
+}
