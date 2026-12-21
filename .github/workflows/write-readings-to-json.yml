@@ -61,7 +61,7 @@ jobs:
                   else:
                       logging.warning("No Liturgy (id=3558) found for %s", d.isoformat())
                       missed.append(d.strftime("%Y%m%d"))
-                  time.sleep(3)
+                  time.sleep(30)
               except Exception:
                   logging.exception("Failed fetching readings for %s", d.isoformat())
                   missed.append(d.strftime("%Y%m%d"))
