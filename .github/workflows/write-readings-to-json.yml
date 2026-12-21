@@ -2,7 +2,7 @@ name: Prefetch Sunday Readings
 
 on:
   schedule:
-    - cron: "0 6 * * 1,4" # Mon & Thu at 06:00 UTC
+    - cron: "0 0 1 1 1" # run only on jan 1
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
       - name: Fetch Sunday window
         run: |
           python - <<'EOF'
-          import datetime, json, logging, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+          import datetime, json, logging, urllib.parse, time, urllib.request, xml.etree.ElementTree as ET
 
           logging.basicConfig(
               level=logging.INFO,
@@ -35,7 +35,7 @@ jobs:
 
           sundays = [
               anchor_sunday + datetime.timedelta(weeks=w)
-              for w in range(-3, 4) # 3 behind, anchor, 3 ahead
+              for w in range(-52, 52) # 3 behind, anchor, 3 ahead
           ]
 
           out = {}
@@ -61,6 +61,7 @@ jobs:
                   else:
                       logging.warning("No Liturgy (id=3558) found for %s", d.isoformat())
                       missed.append(d.strftime("%Y%m%d"))
+                  time.sleep(3)
               except Exception:
                   logging.exception("Failed fetching readings for %s", d.isoformat())
                   missed.append(d.strftime("%Y%m%d"))
