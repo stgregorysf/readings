@@ -1,4 +1,196 @@
 {
+  "2025-12-21": {
+    "hdid": "3030371",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=3030371&hour=3558"
+  },
+  "2025-12-28": {
+    "hdid": "3030473",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=3030473&hour=3558"
+  },
+  "2026-01-04": {
+    "hdid": "1515403",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515403&hour=3558"
+  },
+  "2026-01-11": {
+    "hdid": "1515410",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515410&hour=3558"
+  },
+  "2026-01-18": {
+    "hdid": "1515014",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515014&hour=3558"
+  },
+  "2026-01-25": {
+    "hdid": "1515425",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515425&hour=3558"
+  },
+  "2026-02-01": {
+    "hdid": "1515381",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515381&hour=3558"
+  },
+  "2026-02-08": {
+    "hdid": "1515387",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515387&hour=3558"
+  },
+  "2026-02-15": {
+    "hdid": "1000057",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000057&hour=3558"
+  },
+  "2026-02-22": {
+    "hdid": "1000064",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000064&hour=3558"
+  },
+  "2026-03-01": {
+    "hdid": "1000071",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000071&hour=3558"
+  },
+  "2026-03-08": {
+    "hdid": "1000078",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000078&hour=3558"
+  },
+  "2026-03-15": {
+    "hdid": "1000085",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000085&hour=3558"
+  },
+  "2026-03-22": {
+    "hdid": "1000092",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000092&hour=3558"
+  },
+  "2026-03-29": {
+    "hdid": "1000099",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000099&hour=3558"
+  },
+  "2026-04-05": {
+    "hdid": "1000106",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000106&hour=3558"
+  },
+  "2026-04-12": {
+    "hdid": "1000114",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000114&hour=3558"
+  },
+  "2026-04-19": {
+    "hdid": "1000121",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000121&hour=3558"
+  },
+  "2026-04-26": {
+    "hdid": "1000128",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000128&hour=3558"
+  },
+  "2026-05-03": {
+    "hdid": "1000135",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000135&hour=3558"
+  },
+  "2026-05-10": {
+    "hdid": "1000142",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000142&hour=3558"
+  },
+  "2026-05-17": {
+    "hdid": "1000149",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000149&hour=3558"
+  },
+  "2026-05-24": {
+    "hdid": "1000156",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000156&hour=3558"
+  },
+  "2026-05-31": {
+    "hdid": "1000163",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000163&hour=3558"
+  },
+  "2026-06-07": {
+    "hdid": "1000170",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000170&hour=3558"
+  },
+  "2026-06-21": {
+    "hdid": "1000184",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000184&hour=3558"
+  },
+  "2026-06-28": {
+    "hdid": "1000191",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000191&hour=3558"
+  },
+  "2026-07-05": {
+    "hdid": "1000198",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000198&hour=3558"
+  },
+  "2026-07-12": {
+    "hdid": "1000205",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000205&hour=3558"
+  },
+  "2026-07-19": {
+    "hdid": "1000212",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000212&hour=3558"
+  },
+  "2026-07-26": {
+    "hdid": "1000219",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000219&hour=3558"
+  },
+  "2026-08-02": {
+    "hdid": "1000226",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000226&hour=3558"
+  },
+  "2026-08-09": {
+    "hdid": "1000450",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000450&hour=3558"
+  },
+  "2026-08-16": {
+    "hdid": "1450233",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1450233&hour=3558"
+  },
+  "2026-08-23": {
+    "hdid": "1450240",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1450240&hour=3558"
+  },
+  "2026-08-30": {
+    "hdid": "1450247",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1450247&hour=3558"
+  },
+  "2026-09-06": {
+    "hdid": "1515459",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515459&hour=3558"
+  },
+  "2026-09-13": {
+    "hdid": "1000269",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000269&hour=3558"
+  },
+  "2026-09-20": {
+    "hdid": "1000276",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000276&hour=3558"
+  },
+  "2026-09-27": {
+    "hdid": "1000283",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000283&hour=3558"
+  },
+  "2026-10-04": {
+    "hdid": "1414290",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1414290&hour=3558"
+  },
+  "2026-10-11": {
+    "hdid": "1000297",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000297&hour=3558"
+  },
+  "2026-10-18": {
+    "hdid": "1000304",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000304&hour=3558"
+  },
+  "2026-10-25": {
+    "hdid": "1000311",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000311&hour=3558"
+  },
+  "2026-11-01": {
+    "hdid": "1000318",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000318&hour=3558"
+  },
+  "2026-11-08": {
+    "hdid": "1414325",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1414325&hour=3558"
+  },
+  "2026-11-15": {
+    "hdid": "1818462",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1818462&hour=3558"
+  },
+  "2026-11-22": {
+    "hdid": "1515342",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515342&hour=3558"
+  },
   "2026-11-29": {
     "hdid": "1515349",
     "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1515349&hour=3558"
@@ -26,5 +218,197 @@
   "2027-01-10": {
     "hdid": "7600409",
     "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600409&hour=3558"
+  },
+  "2027-01-17": {
+    "hdid": "7600424",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600424&hour=3558"
+  },
+  "2027-01-24": {
+    "hdid": "7600380",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600380&hour=3558"
+  },
+  "2027-01-31": {
+    "hdid": "7600386",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600386&hour=3558"
+  },
+  "2027-02-07": {
+    "hdid": "1000057",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000057&hour=3558"
+  },
+  "2027-02-14": {
+    "hdid": "7600485",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7600485&hour=3558"
+  },
+  "2027-02-21": {
+    "hdid": "1000071",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000071&hour=3558"
+  },
+  "2027-02-28": {
+    "hdid": "1000078",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000078&hour=3558"
+  },
+  "2027-03-07": {
+    "hdid": "1000085",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000085&hour=3558"
+  },
+  "2027-03-14": {
+    "hdid": "1000092",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000092&hour=3558"
+  },
+  "2027-03-21": {
+    "hdid": "1000099",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000099&hour=3558"
+  },
+  "2027-03-28": {
+    "hdid": "1000106",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000106&hour=3558"
+  },
+  "2027-04-04": {
+    "hdid": "1000114",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000114&hour=3558"
+  },
+  "2027-04-11": {
+    "hdid": "1000121",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000121&hour=3558"
+  },
+  "2027-04-18": {
+    "hdid": "1000128",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000128&hour=3558"
+  },
+  "2027-04-25": {
+    "hdid": "1000135",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000135&hour=3558"
+  },
+  "2027-05-02": {
+    "hdid": "1000142",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000142&hour=3558"
+  },
+  "2027-05-09": {
+    "hdid": "1000149",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000149&hour=3558"
+  },
+  "2027-05-16": {
+    "hdid": "1000156",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000156&hour=3558"
+  },
+  "2027-05-23": {
+    "hdid": "1000163",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000163&hour=3558"
+  },
+  "2027-05-30": {
+    "hdid": "1000170",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000170&hour=3558"
+  },
+  "2027-06-06": {
+    "hdid": "1000177",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000177&hour=3558"
+  },
+  "2027-06-13": {
+    "hdid": "1000184",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000184&hour=3558"
+  },
+  "2027-06-20": {
+    "hdid": "1000191",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000191&hour=3558"
+  },
+  "2027-06-27": {
+    "hdid": "1000198",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000198&hour=3558"
+  },
+  "2027-07-04": {
+    "hdid": "1000205",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000205&hour=3558"
+  },
+  "2027-07-11": {
+    "hdid": "1000212",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000212&hour=3558"
+  },
+  "2027-07-18": {
+    "hdid": "1000219",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000219&hour=3558"
+  },
+  "2027-07-25": {
+    "hdid": "1000226",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000226&hour=3558"
+  },
+  "2027-08-01": {
+    "hdid": "6600453",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=6600453&hour=3558"
+  },
+  "2027-08-08": {
+    "hdid": "6600451",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=6600451&hour=3558"
+  },
+  "2027-08-15": {
+    "hdid": "1451233",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451233&hour=3558"
+  },
+  "2027-08-22": {
+    "hdid": "1451240",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451240&hour=3558"
+  },
+  "2027-08-29": {
+    "hdid": "1451247",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451247&hour=3558"
+  },
+  "2027-09-05": {
+    "hdid": "6600459",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=6600459&hour=3558"
+  },
+  "2027-09-12": {
+    "hdid": "1451269",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451269&hour=3558"
+  },
+  "2027-09-19": {
+    "hdid": "1451276",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451276&hour=3558"
+  },
+  "2027-09-26": {
+    "hdid": "1451283",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451283&hour=3558"
+  },
+  "2027-10-03": {
+    "hdid": "1451290",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451290&hour=3558"
+  },
+  "2027-10-10": {
+    "hdid": "1451297",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451297&hour=3558"
+  },
+  "2027-10-17": {
+    "hdid": "1451304",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451304&hour=3558"
+  },
+  "2027-10-24": {
+    "hdid": "1451311",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451311&hour=3558"
+  },
+  "2027-10-31": {
+    "hdid": "1451318",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1451318&hour=3558"
+  },
+  "2027-11-07": {
+    "hdid": "6600325",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=6600325&hour=3558"
+  },
+  "2027-11-14": {
+    "hdid": "6600332",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=6600332&hour=3558"
+  },
+  "2027-11-21": {
+    "hdid": "7700463",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=7700463&hour=3558"
+  },
+  "2027-11-28": {
+    "hdid": "1000342",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000342&hour=3558"
+  },
+  "2027-12-05": {
+    "hdid": "1000349",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000349&hour=3558"
+  },
+  "2027-12-12": {
+    "hdid": "1000357",
+    "url": "https://dailyreadings.am/v3/getHourlyText.php?hdate=1000357&hour=3558"
   }
 }
