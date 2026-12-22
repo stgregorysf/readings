@@ -213,7 +213,7 @@
             // if we get down here it means entry?.url exists
             const urlSearchParams = new URLSearchParams(window.location.search);
             // any value in the url will cause a redirect
-            if (urlSearchParams.get('redirect') !== 'null') {
+            if (urlSearchParams.get('redirect') !== null) {
                 window.location.href = entry.url;
             }
 
