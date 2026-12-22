@@ -188,12 +188,15 @@
             const day = date.getDate();
             const indexUrl = `https://dailyreadings.am/v3/index.php?year=${year}&month=${month}&day=${day}&lang=1`;
 
-            selectedDateLabel.textContent = `Date: ${date.toLocaleDateString(undefined, {
+            // formats date like Tuesday, December 22, 2026
+            const humanizedDate = date.toLocaleDateString(undefined, {
                 weekday: "long",
                 year: "numeric",
                 month: "long",
                 day: "numeric"
-            })}`;
+            });
+            selectedDateLabel.textContent = `Date: ${humanizedDate}`;
+            document.title = "Divine liturgy readings for " + humanizedDate;
 
             const data = await loadReadingsJson();
             const entry = data?.[iso];
