@@ -199,19 +199,24 @@
             document.title = "Divine liturgy readings for " + humanizedDate;
 
             const data = await loadReadingsJson();
-            const entry = data?.[iso];
-
-            if (entry?.url) {
-                linkContainer.innerHTML = `<a href="${entry.url}" target="_blank" rel="noopener">Open Daily Readings (Liturgy)</a>`;
-                return;
-            }
-
             if (!data) {
                 linkContainer.innerHTML = `<span class="muted">Could not load readings.json. </span><a href="${indexUrl}" target="_blank" rel="noopener">Open index.php</a>`;
                 return;
             }
 
-            linkContainer.innerHTML = `<span class="muted">Not in prefetched window (readings.json). </span><a href="${indexUrl}" target="_blank" rel="noopener">Open index.php</a>`;
+            const entry = data?.[iso];
+            if (!entry?.url) {
+                linkContainer.innerHTML = `<span class="muted">Not in prefetched window (readings.json). </span><a href="${indexUrl}" target="_blank" rel="noopener">Open index.php</a>`;
+                return;
+            }
+
+            // if we get down here it means entry?.url exists
+            const urlSearchParams = new URLSearchParams(window.location.search);
+            if (urlSearchParams.get('redirect')) {
+                window.location.href = entry.url;
+            }
+
+            linkContainer.innerHTML = `<a href="${entry.url}" target="_blank" rel="noopener">Open Daily Readings (Liturgy)</a>`;
         }
 
 
